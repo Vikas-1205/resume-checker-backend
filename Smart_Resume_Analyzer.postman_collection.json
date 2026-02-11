@@ -1,0 +1,180 @@
+{
+  "info": {
+    "name": "Smart Resume Analyzer API",
+    "description": "API collection for the Smart Resume Analyzer backend service. Includes all endpoints for resume analysis, job description comparison, and health check.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "health"]
+        },
+        "description": "Verify the service is running and healthy."
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze Resume (without Job Description)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resumeText\": \"I am a Java developer with 3 years of experience in backend development.\\n\\nSkills: Java, Spring Boot, MongoDB, REST APIs, Docker, Git, MySQL, Python.\\n\\nEducation: B.Tech in Computer Science from XYZ University.\\n\\nProjects:\\n- E-commerce platform using microservices architecture\\n- Real-time chat application using WebSocket and Node.js\\n\\nExperience:\\nWorked at ABC Corp as a Software Engineer for 2 years. Developed RESTful APIs serving 10k requests per day.\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/analyze-resume",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "analyze-resume"]
+        },
+        "description": "Analyze resume text and return extracted skills, ATS score, and improvement suggestions."
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze Resume (with Job Description)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resumeText\": \"I am a Java developer with 3 years of experience in backend development.\\n\\nSkills: Java, Spring Boot, MongoDB, REST APIs, Docker, Git, MySQL, Python.\\n\\nEducation: B.Tech in Computer Science from XYZ University.\\n\\nProjects:\\n- E-commerce platform using microservices architecture\\n- Real-time chat application using WebSocket and Node.js\\n\\nExperience:\\nWorked at ABC Corp as a Software Engineer for 2 years. Developed RESTful APIs serving 10k requests per day.\",\n  \"jobDescription\": \"We are looking for a Senior Java Developer with experience in Spring Boot, Docker, Kubernetes, AWS, MongoDB, React, and CI/CD pipelines. Must have strong experience in microservices architecture and REST API design.\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/analyze-resume",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "analyze-resume"]
+        },
+        "description": "Analyze resume with job description to get skill match analysis along with ATS score."
+      },
+      "response": []
+    },
+    {
+      "name": "Compare Job Description",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resumeText\": \"Skills: Java, Python, SQL, Git. 2 years of backend development experience. Education: B.Tech in Computer Science.\",\n  \"jobDescription\": \"Required: Java, Spring Boot, Docker, Kubernetes, AWS, MongoDB, React. Experience with microservices and CI/CD pipelines preferred.\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/compare-job-description",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "compare-job-description"]
+        },
+        "description": "Compare resume skills against a specific job description. Returns matched/missing skills, match percentage, and targeted suggestions."
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze Resume - Validation Error (Empty Input)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resumeText\": \"\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/analyze-resume",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "analyze-resume"]
+        },
+        "description": "Tests validation - should return 400 Bad Request with error message."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Analysis by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/resume/{{analysis_id}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "resume", "{{analysis_id}}"]
+        },
+        "description": "Retrieve a stored resume analysis by its MongoDB ID. Replace {{analysis_id}} with an actual ID from a previous analysis."
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Analyses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/resume/all",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "resume", "all"]
+        },
+        "description": "Retrieve all stored resume analyses from the database."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Analysis - Not Found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/resume/nonexistent-id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "resume", "nonexistent-id"]
+        },
+        "description": "Tests 404 error handling - should return 404 with error message."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "analysis_id",
+      "value": "REPLACE_WITH_ACTUAL_ID",
+      "type": "string"
+    }
+  ]
+}
